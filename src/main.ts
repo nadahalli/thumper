@@ -49,6 +49,10 @@ function navigate(): void {
 window.addEventListener('hashchange', navigate);
 navigate();
 
+// Release the HR strap when the app closes or reloads. Not on visibilitychange:
+// that also fires when the screen locks or the user switches apps mid-workout.
+window.addEventListener('pagehide', () => state.disconnectBle());
+
 // The injected registerSW.js only checks for a new service worker at page
 // load, and an installed PWA is rarely relaunched, so deploys take forever
 // to land. Poll for updates, and when a new worker takes control reload the
