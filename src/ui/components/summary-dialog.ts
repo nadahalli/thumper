@@ -51,8 +51,14 @@ export function createSummaryDialog(state: WorkoutState): HTMLElement {
     mainButtons.style.display = '';
   });
 
+  // The state notifies on every heart rate reading (about 1 Hz), also while this
+  // dialog is open. Render once per summary so the discard confirmation stays up.
+  let shown: WorkoutState['summary'] = null;
+
   state.subscribe(() => {
     const s = state.summary;
+    if (s === shown) return;
+    shown = s;
     if (s) {
       let html = row('Duration', formatTime(s.durationSeconds));
       html += row('Jump Time', formatTime(s.jumpTimeSeconds));
